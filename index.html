@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mi Cocó ♡ Textiles para bebés hechos en Chile con mucho amor. Descubre mudadores, sábanas, cojines y accesorios pensados para acompañar a tu bebé.">
+  <title>Mi Cocó | Textiles para bebés</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cream: #f7f5ed;
+  --paper: #fffdf9;
+  --rose: #e7c7d0;
+  --rose-dark: #d8a6b4;
+  --sage: #b9d0d2;
+  --ink: #47685ee1;
+  --muted: #47685ee1;
+  --line: #e9e0da;
+  --shadow: 0 18px 50px #47685ee1;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.topbar {
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 12px;
+  letter-spacing: .04em;
+}
+
+.header {
+  height: 88px;
+  padding: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,253,251,.95);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(10px);
+}
+
+.logo-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.logo { display: flex; flex-direction: column; line-height: 1; }
+.logo-main, .footer-logo {
+  font-family: "Playfair Display", serif;
+  font-size: 32px;
+  color: var(--rose-dark);
+}
+.logo-sub {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--muted);
+  margin-top: 5px;
+}
+.logo-image {
+  width: 72px;
+  height: auto;
+  display: block;
+}
+
+.nav { display: flex; gap: 34px; font-size: 14px; }
+.nav a:hover { color: var(--rose-dark); }
+
+.cart-button, .menu-toggle {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--ink);
+}
+.cart-button { font-size: 17px; }
+.cart-button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--rose);
+  color: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 11px;
+}
+.menu-toggle { display: none; font-size: 25px; }
+
+.hero {
+  min-height: 570px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+.hero-content {
+  padding: 90px 10% 70px 12%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .22em;
+  font-weight: 700;
+  color: var(--rose-dark);
+  margin-bottom: 13px;
+}
+
+h1, h2 {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+h1 { font-size: clamp(42px, 5vw, 68px); max-width: 650px; }
+h2 { font-size: clamp(32px, 4vw, 46px); }
+
+.hero-content > p:not(.eyebrow) {
+  max-width: 530px;
+  margin: 22px 0 30px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: fit-content;
+  padding: 13px 25px;
+  background: var(--rose-dark);
+  color: white;
+  border: 1px solid var(--rose-dark);
+  font-size: 13px;
+  transition: .2s ease;
+  cursor: pointer;
+}
+.button:hover { transform: translateY(-2px); background: var(--ink); border-color: var(--ink); }
+.button.secondary { background: transparent; color: var(--rose-dark); }
+.button.full { width: 100%; }
+
+.hero-art {
+  position: relative;
+  background: #e8ddd3;
+  min-height: 570px;
+  overflow: hidden;
+}
+.cloud {
+  position: absolute;
+  width: 210px;
+  height: 75px;
+  background: rgba(255,255,255,.65);
+  border-radius: 100px;
+  filter: blur(1px);
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.cloud::before { width: 95px; height: 95px; left: 35px; bottom: 15px; }
+.cloud::after { width: 70px; height: 70px; left: 105px; bottom: 20px; }
+.cloud-1 { top: 100px; left: 12%; }
+.cloud-2 { top: 230px; right: 4%; transform: scale(.75); opacity: .7; }
+.moon {
+  position: absolute;
+  right: 15%;
+  top: 55px;
+  font-size: 38px;
+  color: #fff8e9;
+}
+.crib {
+  position: absolute;
+  left: 20%;
+  bottom: 100px;
+  width: 60%;
+  height: 170px;
+  background: #fffaf5;
+  border-radius: 8px 8px 20px 20px;
+  box-shadow: 0 20px 40px rgba(80,60,50,.12);
+}
+.crib-head {
+  position: absolute; left: 0; top: 0; width: 100%; height: 25px;
+  background: #c7a994; border-radius: 8px 8px 0 0;
+}
+.crib-body {
+  position: absolute; left: 9%; right: 9%; top: 45px; height: 90px;
+  border: 2px solid #c7a994; border-top: 0;
+}
+.crib-leg {
+  position: absolute; bottom: -55px; left: 12%; width: 13px; height: 60px;
+  background: #b79680;
+}
+.crib-leg.right { left: auto; right: 12%; }
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--line);
+}
+.category {
+  text-align: center;
+  padding: 30px 15px;
+  border-right: 1px solid var(--line);
+  transition: background .2s;
+}
+.category:last-child { border-right: 0; }
+.category:hover { background: var(--cream); }
+.category span { display: block; color: var(--rose-dark); font-size: 27px; margin-bottom: 7px; }
+.category strong, .category small { display: block; }
+.category strong { font-size: 14px; }
+.category small { color: var(--muted); font-size: 11px; margin-top: 3px; }
+
+.products-section { padding: 95px 7%; }
+.section-heading { text-align: center; margin-bottom: 48px; }
+.section-heading > p:last-child { color: var(--muted); margin-top: 10px; }
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.product-card { position: relative; }
+.product-image {
+  height: 300px;
+  background: linear-gradient(145deg, #f1e9e3, #e4d8cf);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 15px;
+}
+.product-image::after {
+  content: "MI COCÓ";
+  font-family: "Playfair Display", serif;
+  color: rgba(90,70,60,.18);
+  font-size: 32px;
+}
+.product-card:nth-child(2) .product-image { background: linear-gradient(145deg,#e5e8df,#cbd5c3); }
+.product-card:nth-child(3) .product-image { background: linear-gradient(145deg,#eadcdf,#d8bfc6); }
+.product-card:nth-child(4) .product-image { background: linear-gradient(145deg,#e6e2d8,#cfc9b8); }
+.product-card:nth-child(5) .product-image { background: linear-gradient(145deg,#e0e8e9,#c0d0d0); }
+.product-card:nth-child(6) .product-image { background: linear-gradient(145deg,#eee4d7,#d9c3ab); }
+
+.product-info h3 { font-size: 14px; font-weight: 500; line-height: 1.4; min-height: 40px; }
+.price { margin-top: 7px; font-weight: 700; font-size: 15px; }
+.stock { color: var(--muted); font-size: 11px; }
+.add-cart {
+  width: 100%; margin-top: 12px; padding: 10px;
+  border: 1px solid var(--line); background: white; cursor: pointer;
+  font: inherit; font-size: 12px;
+}
+.add-cart:hover { background: var(--ink); color: white; }
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--cream);
+}
+.about-image {
+  min-height: 470px;
+  background: linear-gradient(145deg, #d6c4b5, #b7c2ae);
+  position: relative;
+}
+.about-card {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  background: rgba(255,253,251,.9);
+  padding: 25px 35px;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  text-align: center;
+}
+.about-content { padding: 75px 12%; align-self: center; }
+.about-content p:not(.eyebrow) { color: var(--muted); margin: 20px 0 0; max-width: 500px; }
+.text-link { display: inline-block; margin-top: 25px; color: var(--rose-dark); font-weight: 600; font-size: 13px; }
+
+.contact {
+  padding: 75px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+.contact p:not(.eyebrow) { color: var(--muted); margin-top: 10px; }
+.contact-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+footer {
+  background: var(--ink);
+  color: #f6f0eb;
+  padding: 55px 8%;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+}
+footer .footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+footer .footer-logo { color: #f2c8c2; }
+footer .footer-logo-image {
+  width: 56px;
+  height: auto;
+  display: block;
+}
+footer p, footer a { color: #c9c2bd; font-size: 12px; }
+footer h3 { font-size: 12px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .1em; }
+footer a { display: block; margin-bottom: 7px; }
+footer a:hover { color: white; }
+
+.cart-overlay {
+  position: fixed; inset: 0; background: rgba(30,25,22,.35);
+  opacity: 0; pointer-events: none; transition: .25s; z-index: 29;
+}
+.cart-overlay.open { opacity: 1; pointer-events: auto; }
+.cart {
+  position: fixed; top: 0; right: -420px; width: min(420px, 100%);
+  height: 100vh; background: white; z-index: 30;
+  display: flex; flex-direction: column; transition: .3s ease;
+  box-shadow: -15px 0 50px rgba(0,0,0,.12);
+}
+.cart.open { right: 0; }
+.cart-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 25px; border-bottom: 1px solid var(--line);
+}
+.cart-header h2 { font-size: 28px; }
+.cart-header button { border: 0; background: none; font-size: 30px; cursor: pointer; }
+.cart-items { padding: 20px 25px; flex: 1; overflow-y: auto; }
+.empty-cart { color: var(--muted); text-align: center; margin-top: 60px; }
+.cart-item {
+  display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.cart-thumb { width: 70px; height: 70px; background: var(--cream); flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-info strong { display: block; font-size: 13px; }
+.cart-item-info span { font-size: 12px; color: var(--muted); }
+.remove { border: 0; background: none; color: var(--rose-dark); cursor: pointer; font-size: 12px; }
+.cart-footer { padding: 25px; border-top: 1px solid var(--line); }
+.cart-footer > div { display: flex; justify-content: space-between; margin-bottom: 18px; }
+
+@media (max-width: 900px) {
+  .nav { gap: 18px; }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; }
+  .hero-art { min-height: 390px; }
+  .hero-content { padding: 70px 8%; }
+  .categories { grid-template-columns: repeat(2, 1fr); }
+  .about { grid-template-columns: 1fr; }
+  .about-image { min-height: 350px; }
+}
+
+@media (max-width: 650px) {
+  .header { height: 72px; padding: 0 5%; }
+  .logo-main { font-size: 26px; }
+  .nav {
+    display: none; position: absolute; top: 72px; left: 0; right: 0;
+    background: white; padding: 20px 5%; flex-direction: column; gap: 15px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav.open { display: flex; }
+  .menu-toggle { display: block; order: 3; }
+  .cart-button { margin-left: auto; margin-right: 18px; }
+  .hero-content { padding: 60px 7%; }
+  .hero-art { min-height: 300px; }
+  .crib { bottom: 50px; }
+  .categories { grid-template-columns: 1fr 1fr; }
+  .category { padding: 22px 8px; }
+  .products-section { padding: 65px 5%; }
+  .products-grid { gap: 18px 12px; }
+  .product-image { height: 210px; }
+  .product-info h3 { font-size: 13px; }
+  .about-content { padding: 60px 7%; }
+  .contact { padding: 60px 7%; flex-direction: column; align-items: flex-start; }
+  footer { grid-template-columns: 1fr 1fr; padding: 45px 7%; }
+  footer > div:first-child { grid-column: 1 / -1; }
+}
+  </style>
+</head>
+
+<body>
+  <div class="topbar">Productos textiles para bebés · Hechos en Chile con mucho amor</div>
+
+  <header class="header">
+    <div class="logo-group">
+      <a class="logo" href="#">
+        <span class="logo-main">Mi Cocó</span>
+        <span class="logo-sub">textiles para bebés</span>
+      </a>
+      <img class="logo-image" src="micoco.png" alt="Logo Mi Cocó">
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+
+    <nav class="nav" id="nav">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#nosotras">Sobre nosotras</a>
+      <a href="#contacto">Contáctanos</a>
+    </nav>
+
+    <button class="cart-button" id="cartButton" aria-label="Abrir carrito">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">MI COCÓ</p>
+        <h1>Confort y cariño<br>para los más pequeños</h1>
+        <p>Textiles para bebés confeccionados en Chile, pensados para acompañar cada etapa con suavidad y comodidad.</p>
+        <a class="button" href="#productos">Ver productos</a>
+      </div>
+    </section>
+
+    <section class="categories">
+      <a href="#productos" class="category"><span>☁</span><strong>Mudadores</strong><small>Comodidad en cada cambio</small></a>
+      <a href="#productos" class="category"><span>✿</span><strong>Sábanas</strong><small>Suaves para el descanso</small></a>
+      <a href="#productos" class="category"><span>♡</span><strong>Cojines</strong><small>Apoyo y confort</small></a>
+      <a href="#productos" class="category"><span>✦</span><strong>Antirreflujo</strong><small>Diseñados para bebés</small></a>
+    </section>
+
+    <section class="products-section" id="productos">
+      <div class="section-heading">
+        <p class="eyebrow">DESCUBRE</p>
+        <h2>Nuestros productos</h2>
+        <p>Una selección de nuestros textiles más queridos.</p>
+      </div>
+
+      <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <section class="about" id="nosotras">
+      <div class="about-content">
+        <p class="eyebrow">SOBRE NOSOTRAS</p>
+        <h2>Hecho con mucho amor</h2>
+        <p>En Mi Cocó creamos productos textiles para bebés pensando en la comodidad, la practicidad y esos pequeños detalles que hacen más cálida la vida cotidiana.</p>
+        <p>Cada producto es confeccionado con dedicación en Chile.</p>
+        <a class="text-link" href="#contacto">Conversemos →</a>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div>
+        <p class="eyebrow">¿TIENES UNA PREGUNTA?</p>
+        <h2>¡Estemos en contacto!</h2>
+        <p>¿Quieres saber cómo comprar o necesitas un producto específico?</p>
+      </div>
+      <div class="contact-actions">
+        <a class="button" href="tel:+56990462703">Llámanos</a>
+        <a class="button secondary" href="mailto:tienditamicoco@gmail.com">Escríbenos</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <div class="footer-brand">
+        <div class="footer-logo">Mi Cocó</div>
+        <img class="footer-logo-image" src="micoco.png" alt="Logo Mi Cocó">
+      </div>
+      <p>Productos textiles para bebés.<br>Hechos en Chile con mucho amor.</p>
+    </div>
+    <div>
+      <h3>Contáctanos</h3>
+      <a href="tel:+56990462703">+56 9 9046 2703</a>
+      <a href="mailto:tienditamicoco@gmail.com">tienditamicoco@gmail.com</a>
+    </div>
+    <div>
+      <h3>Explora</h3>
+      <a href="#productos">Productos</a>
+      <a href="#nosotras">Sobre nosotras</a>
+    </div>
+  </footer>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart" id="cart">
+    <div class="cart-header">
+      <h2>Tu carrito</h2>
+      <button id="closeCart" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <p class="empty-cart">Tu carrito está vacío.</p>
+    </div>
+    <div class="cart-footer">
+      <div><strong>Total</strong><strong id="cartTotal">$0</strong></div>
+      <button class="button full" id="checkoutButton">Continuar compra</button>
+    </div>
+  </aside>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
